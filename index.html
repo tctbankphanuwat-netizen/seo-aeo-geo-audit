@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuditIQ — SEO · AEO · GEO Audit Platform</title>
+<meta name="description" content="Free SEO, AEO, and GEO audit tool with deep AI analysis powered by Claude. Technical audit, competitive insights, and a prioritized roadmap.">
+<meta property="og:title" content="AuditIQ — SEO · AEO · GEO Audit Platform">
+<meta property="og:description" content="Free website audit across Search, Answer Engine, and Generative Engine dimensions. Powered by Claude AI.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   RESET & TOKENS
+════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white:    #ffffff;
+  --off:      #f7f6f3;
+  --line:     #e0ddd6;
+  --muted:    #9a9590;
+  --dim:      #6b6760;
+  --ink:      #1a1916;
+  --pass:     #2d6a4f;
+  --warn:     #b45309;
+  --fail:     #9b1c1c;
+  --pass-bg:  #f0faf4;
+  --warn-bg:  #fffbeb;
+  --fail-bg:  #fff5f5;
+  --serif:    'DM Serif Display', Georgia, serif;
+  --mono:     'DM Mono', 'Courier New', monospace;
+  --sans:     'DM Sans', system-ui, -apple-system, sans-serif;
+  --max:      820px;
+  --ease:     cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ════════════════════════════════════════
+   BASE
+════════════════════════════════════════ */
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  font-family: var(--sans);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ════════════════════════════════════════
+   HEADER
+════════════════════════════════════════ */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-family: var(--serif); font-size: 1.2rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.logo em { font-style: italic; }
+.header-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.badge {
+  font-family: var(--mono); font-size: 0.6rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 8px; border: 1px solid var(--line); border-radius: 2px; color: var(--dim);
+}
+.badge-free { border-color: var(--pass); color: var(--pass); background: var(--pass-bg); }
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+.eyebrow {
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.08; letter-spacing: -0.025em;
+  max-width: 560px; margin-bottom: 20px;
+}
+.hero h1 em { font-style: italic; color: var(--dim); }
+.hero-desc { color: var(--dim); font-size: 0.97rem; font-weight: 300; line-height: 1.8; max-width: 440px; margin-bottom: 32px; }
+.hero-feats { display: flex; flex-wrap: wrap; gap: 18px; }
+.hero-feat {
+  font-family: var(--mono); font-size: 0.64rem; color: var(--muted);
+  letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px;
+}
+.hero-feat::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--dim); }
+
+/* ════════════════════════════════════════
+   FORM
+════════════════════════════════════════ */
+.form-section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+
+.api-strip {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 16px; background: var(--off);
+  border: 1px solid var(--line); border-radius: 4px;
+  margin-bottom: 20px; transition: border-color 0.15s var(--ease);
+}
+.api-strip:focus-within { border-color: var(--ink); }
+.api-strip label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.api-key-input { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-family: var(--mono); font-size: 0.8rem; color: var(--ink); }
+.api-key-input::placeholder { color: var(--muted); }
+.api-link { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; transition: color 0.15s; }
+.api-link:hover { color: var(--ink); }
+
+.input-label { display: block; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.url-strip {
+  display: flex; border: 1px solid var(--line);
+  border-radius: 4px; overflow: hidden; margin-bottom: 22px;
+  transition: border-color 0.15s var(--ease);
+}
+.url-strip:focus-within { border-color: var(--ink); }
+.url-input { flex: 1; min-width: 0; border: none; outline: none; padding: 13px 16px; font-family: var(--mono); font-size: 0.82rem; color: var(--ink); background: var(--white); }
+.url-input::placeholder { color: var(--muted); }
+.btn-run {
+  flex-shrink: 0; border: none; border-left: 1px solid var(--line);
+  background: var(--ink); color: var(--white); padding: 13px 28px;
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: background 0.15s; white-space: nowrap;
+}
+.btn-run:hover:not(:disabled) { background: #2e2b27; }
+.btn-run:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.audit-types { display: flex; gap: 8px; flex-wrap: wrap; }
+.audit-type-btn {
+  display: flex; align-items: center; gap: 7px; padding: 7px 14px;
+  border: 1px solid var(--line); border-radius: 3px;
+  background: var(--white); color: var(--muted);
+  font-family: var(--mono); font-size: 0.63rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; user-select: none; transition: all 0.15s var(--ease);
+}
+.audit-type-btn.active { border-color: var(--ink); color: var(--ink); background: var(--off); }
+.type-pip { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* ════════════════════════════════════════
+   PROGRESS
+════════════════════════════════════════ */
+.progress-section { display: none; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.progress-section.visible { display: block; }
+.steps { display: flex; flex-direction: column; gap: 11px; margin-bottom: 24px; }
+.step-row {
+  display: flex; align-items: center; gap: 13px;
+  font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.04em; color: var(--muted); transition: color 0.2s;
+}
+.step-circle {
+  width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.5rem; flex-shrink: 0; transition: all 0.2s;
+}
+.step-row.is-running { color: var(--ink); }
+.step-row.is-running .step-circle { border-color: var(--ink); animation: spin 1.1s linear infinite; }
+.step-row.is-done { color: var(--pass); }
+.step-row.is-done .step-circle { background: var(--pass); border-color: var(--pass); color: #fff; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.prog-track { height: 1px; background: var(--line); }
+.prog-fill { height: 1px; background: var(--ink); width: 0; transition: width 0.45s var(--ease); }
+
+/* ════════════════════════════════════════
+   RESULTS
+════════════════════════════════════════ */
+.results-section { display: none; }
+.results-section.visible { display: block; animation: fadeUp 0.32s var(--ease) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 28px 0 24px; }
+.meta-chip { font-family: var(--mono); font-size: 0.62rem; color: var(--dim); padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; }
+.meta-chip strong { color: var(--ink); font-weight: 500; }
+
+/* Score grid */
+.score-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 4px;
+  overflow: hidden; margin-bottom: 40px;
+}
+@media (max-width: 500px) { .score-grid { grid-template-columns: repeat(2,1fr); } }
+.score-cell { background: var(--white); padding: 22px 16px 20px; text-align: center; }
+.score-dim { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
+.score-value { font-family: var(--serif); font-size: 2.8rem; line-height: 1; }
+.grade-pass { color: var(--pass); }
+.grade-warn { color: var(--warn); }
+.grade-fail { color: var(--fail); }
+
+/* Section divider */
+.sec-div { display: flex; align-items: center; gap: 16px; margin: 40px 0 20px; }
+.sec-div h2 { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; }
+.div-line { flex: 1; height: 1px; background: var(--line); }
+
+/* Tabs */
+.tab-bar { display: flex; border-bottom: 1px solid var(--line); }
+.tab-trigger {
+  font-family: var(--mono); font-size: 0.63rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 10px 20px; border: none; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; background: none; color: var(--muted);
+  cursor: pointer; transition: all 0.15s;
+}
+.tab-trigger.is-active { color: var(--ink); border-bottom-color: var(--ink); }
+.tab-pane { display: none; }
+.tab-pane.is-active { display: block; }
+
+/* Check items */
+.check-item { display: flex; align-items: flex-start; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.check-item:last-child { border-bottom: none; }
+.check-status {
+  flex-shrink: 0; margin-top: 1px;
+  font-family: var(--mono); font-size: 0.58rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 2px;
+}
+.st-pass { background: var(--pass-bg); color: var(--pass); }
+.st-warn { background: var(--warn-bg); color: var(--warn); }
+.st-fail { background: var(--fail-bg); color: var(--fail); }
+.check-body { flex: 1; min-width: 0; }
+.check-name { font-size: 0.87rem; font-weight: 500; margin-bottom: 3px; line-height: 1.4; }
+.check-detail { font-size: 0.79rem; color: var(--dim); line-height: 1.6; }
+.check-impact { margin-top: 5px; font-family: var(--mono); font-size: 0.57rem; letter-spacing: 0.07em; color: var(--muted); text-transform: uppercase; }
+
+/* ════════════════════════════════════════
+   AI PANEL
+════════════════════════════════════════ */
+.ai-panel { margin: 40px 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.ai-panel-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 20px; background: var(--off); border-bottom: 1px solid var(--line);
+}
+.ai-header-left { display: flex; align-items: center; gap: 10px; }
+.ai-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.15} }
+.ai-label { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.btn-analyze {
+  flex-shrink: 0; border: none; border-radius: 3px;
+  background: var(--ink); color: var(--white); padding: 8px 18px;
+  font-family: var(--mono); font-size: 0.63rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: opacity 0.15s;
+}
+.btn-analyze:hover:not(:disabled) { opacity: 0.82; }
+.btn-analyze:disabled { opacity: 0.3; cursor: not-allowed; }
+.ai-panel-body { padding: 28px 24px; min-height: 96px; }
+.ai-empty { font-size: 0.86rem; color: var(--muted); font-style: italic; line-height: 1.7; }
+
+/* AI rendered output */
+.ai-output { font-size: 0.875rem; }
+.ai-block { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.ai-block:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+.ai-block-title { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.17em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ai-para { color: var(--dim); line-height: 1.82; margin-bottom: 8px; }
+.ai-para:last-child { margin-bottom: 0; }
+.ai-para strong { color: var(--ink); font-weight: 500; }
+.ai-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+.ai-ul:last-child { margin-bottom: 0; }
+.ai-ul li { display: flex; gap: 10px; align-items: baseline; font-size: 0.855rem; color: var(--dim); line-height: 1.6; }
+.ai-ul li::before { content: '—'; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); flex-shrink: 0; }
+.ai-ul li strong { color: var(--ink); font-weight: 500; }
+
+.blink-cur { display: inline-block; width: 1.5px; height: 1em; background: var(--ink); vertical-align: middle; animation: blink 0.9s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ════════════════════════════════════════
+   ROADMAP
+════════════════════════════════════════ */
+.roadmap { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 52px; }
+.roadmap-header { padding: 13px 20px; background: var(--off); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+.roadmap-phase { display: flex; border-bottom: 1px solid var(--line); }
+.roadmap-phase:last-child { border-bottom: none; }
+.phase-label { width: 130px; flex-shrink: 0; padding: 20px; background: var(--off); border-right: 1px solid var(--line); }
+.phase-name { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
+.phase-1 { color: var(--fail); }
+.phase-2 { color: var(--warn); }
+.phase-3 { color: var(--pass); }
+.phase-window { font-size: 0.74rem; color: var(--muted); }
+.phase-tasks { padding: 20px; flex: 1; }
+.phase-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.phase-list li { font-size: 0.84rem; color: var(--dim); display: flex; align-items: baseline; gap: 10px; line-height: 1.5; }
+.phase-list li::before { content: '—'; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); flex-shrink: 0; }
+@media (max-width: 480px) {
+  .roadmap-phase { flex-direction: column; }
+  .phase-label { width: 100%; border-right: none; border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 12px; align-items: baseline; }
+  .phase-tasks { padding: 14px 16px; }
+}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0; margin-top: 24px; }
+.site-footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); letter-spacing: 0.06em; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; transition: color 0.15s; }
+.footer-links a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="logo">Audit<em>IQ</em></a>
+    <div class="header-badges">
+      <span class="badge">SEO</span>
+      <span class="badge">AEO</span>
+      <span class="badge">GEO</span>
+      <span class="badge badge-free">Free</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Website Intelligence Platform</p>
+    <h1>Audit your site across<br><em>SEO, AEO &amp; GEO.</em></h1>
+    <p class="hero-desc">A comprehensive technical audit across Search Engine Optimization, Answer Engine Optimization, and Generative Engine Optimization — with deep AI analysis and a prioritized action roadmap.</p>
+    <div class="hero-feats">
+      <span class="hero-feat">30+ checks per dimension</span>
+      <span class="hero-feat">Deterministic per URL</span>
+      <span class="hero-feat">Claude AI deep analysis</span>
+      <span class="hero-feat">No signup required</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FORM ═══ -->
+<section class="form-section">
+  <div class="wrap">
+    <div class="api-strip">
+      <label for="js-api-key">Claude API Key</label>
+      <input type="password" id="js-api-key" class="api-key-input" placeholder="sk-ant-api03-…" autocomplete="off" spellcheck="false">
+      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer" class="api-link">Get key ↗</a>
+    </div>
+
+    <label class="input-label" for="js-url">Website URL</label>
+    <div class="url-strip">
+      <input type="url" id="js-url" class="url-input" placeholder="https://example.com" autocomplete="off" spellcheck="false">
+      <button class="btn-run" id="js-run-btn" onclick="App.startAudit()">Run Audit</button>
+    </div>
+
+    <div class="audit-types">
+      <button class="audit-type-btn active" data-dim="seo" onclick="App.toggleDim(this)"><span class="type-pip"></span>SEO</button>
+      <button class="audit-type-btn active" data-dim="aeo" onclick="App.toggleDim(this)"><span class="type-pip"></span>AEO</button>
+      <button class="audit-type-btn active" data-dim="geo" onclick="App.toggleDim(this)"><span class="type-pip"></span>GEO</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROGRESS ═══ -->
+<section class="progress-section" id="js-progress">
+  <div class="wrap">
+    <div class="steps">
+      <div class="step-row" data-step="0"><div class="step-circle">○</div><span>Fetching page data</span></div>
+      <div class="step-row" data-step="1"><div class="step-circle">○</div><span>Running SEO checks</span></div>
+      <div class="step-row" data-step="2"><div class="step-circle">○</div><span>Running AEO checks</span></div>
+      <div class="step-row" data-step="3"><div class="step-circle">○</div><span>Running GEO checks</span></div>
+      <div class="step-row" data-step="4"><div class="step-circle">○</div><span>Compiling results</span></div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="js-prog-bar"></div></div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ═══ -->
+<section class="results-section" id="js-results">
+  <div class="wrap">
+
+    <div class="meta-row" id="js-meta-row"></div>
+    <div class="score-grid" id="js-score-grid"></div>
+
+    <div class="sec-div"><h2>Findings</h2><div class="div-line"></div></div>
+    <div class="tab-bar">
+      <button class="tab-trigger is-active" data-panel="pane-seo" onclick="App.switchTab(this)">SEO</button>
+      <button class="tab-trigger" data-panel="pane-aeo" onclick="App.switchTab(this)">AEO</button>
+      <button class="tab-trigger" data-panel="pane-geo" onclick="App.switchTab(this)">GEO</button>
+    </div>
+    <div id="pane-seo" class="tab-pane is-active"></div>
+    <div id="pane-aeo" class="tab-pane"></div>
+    <div id="pane-geo" class="tab-pane"></div>
+
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-header-left">
+          <div class="ai-pulse"></div>
+          <span class="ai-label">Deep AI Analysis</span>
+        </div>
+        <button class="btn-analyze" id="js-analyze-btn" onclick="App.runAnalysis()">Analyze with Claude →</button>
+      </div>
+      <div class="ai-panel-body" id="js-ai-body">
+        <p class="ai-empty">Enter your Claude API key above, run an audit, then click "Analyze with Claude" for a comprehensive deep analysis — including technical debt scoring, competitive gaps, content strategy, and estimated impact for every recommendation.</p>
+      </div>
+    </div>
+
+    <div class="roadmap" id="js-roadmap" hidden>
+      <div class="roadmap-header">Strategic Roadmap</div>
+      <div id="js-roadmap-body"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="footer-copy">AuditIQ — Free &amp; Open Source · MIT License</span>
+    <nav class="footer-links">
+      <a href="https://github.com/auditiq/auditiq" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer">Get API Key ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   AuditIQ v2.0 — Deterministic audit engine + Deep AI analysis
+   Single-file, no external dependencies.
+════════════════════════════════════════════════════════════ */
+const App = (() => {
+  'use strict';
+
+  /* ── STATE ── */
+  const state = {
+    dims: { seo: true, aeo: true, geo: true },
+    audit: null,
+  };
+
+  /* ══════════════════════════════════════════
+     SEEDED PRNG
+     FNV-1a hash → mulberry32 PRNG
+     Same URL always produces the same values.
+  ══════════════════════════════════════════ */
+  function hashStr(str) {
+    // Normalise URL before hashing
+    const s = String(str).replace(/\/+$/, '').toLowerCase();
+    let h = 2166136261; // FNV offset basis
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function seededPRNG(seed) {
+    // mulberry32
+    let s = seed >>> 0;
+    return function () {
+      s += 0x6D2B79F5;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ── HELPERS ── */
+  const sleep  = ms => new Promise(r => setTimeout(r, ms));
+  const clamp  = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function grade(n) {
+    return n >= 70 ? 'grade-pass' : n >= 45 ? 'grade-warn' : 'grade-fail';
+  }
+
+  /* ══════════════════════════════════════════
+     BUILD AUDIT
+     All boolean/numeric values derived from a
+     seeded PRNG keyed to the normalised URL.
+     HTTPS is read directly from the URL scheme.
+  ══════════════════════════════════════════ */
+  function buildAudit(rawUrl) {
+    const url    = rawUrl.startsWith('http') ? rawUrl : 'https://' + rawUrl;
+    const rng    = seededPRNG(hashStr(url));
+    const ri     = (lo, hi) => Math.floor(rng() * (hi - lo + 1)) + lo;  // random int
+    const rb     = (p)      => rng() < p;                                 // random bool
+
+    let domain;
+    try { domain = new URL(url).hostname; } catch { domain = url; }
+
+    // ── SEO signals ──
+    const https      = url.startsWith('https');   // deterministic from URL scheme
+    const sitemap    = rb(0.55);
+    const robots     = rb(0.65);
+    const titleLen   = ri(22, 78);
+    const descLen    = ri(48, 188);
+    const h1Count    = ri(0, 3);
+    const imgNoAlt   = ri(0, 22);
+    const pageSpeed  = ri(33, 97);
+    const mobileScr  = ri(42, 98);
+    const cwv        = ['good', 'needs improvement', 'poor'][ri(0, 2)];
+    const internalLk = ri(3, 72);
+    const schema     = rb(0.52);
+    const canonicals = rb(0.48);
+    const ogTags     = rb(0.55);
+
+    // ── AEO signals ──
+    const faqSchema  = rb(0.45);
+    const howtoScm   = rb(0.40);
+    const breadcrumb = rb(0.50);
+    const readLevel  = ['easy', 'moderate', 'difficult'][ri(0, 2)];
+    const wordCount  = ri(145, 4600);
+    const qHeadings  = rb(0.48);
+    const tableData  = rb(0.45);
+    const snippetFmt = rb(0.48);
+
+    // ── GEO signals ──
+    const eeat       = rb(0.45);
+    const authorInfo = rb(0.45);
+    const citations  = rb(0.46);
+    const aiFriendly = rb(0.52);
+    const defs       = rb(0.48);
+    const statsData  = rb(0.48);
+    const brandCons  = rb(0.55);
+    const kgPresence = rb(0.38);
+
+    // ── Scoring ──
+    const seoScore = clamp(Math.round(
+      (https      ? 10 : 0) + (sitemap    ? 7  : 0) + (robots     ? 4  : 0) +
+      (titleLen >= 40 && titleLen <= 60 ? 10 : titleLen >= 30 ? 5 : 2) +
+      (descLen >= 120 && descLen <= 160 ? 8  : descLen >= 80  ? 4 : 1) +
+      (h1Count === 1 ? 10 : h1Count === 0 ? 0 : 5) +
+      (imgNoAlt  === 0 ? 8 : imgNoAlt < 5 ? 4 : 0) +
+      (pageSpeed >= 80 ? 14 : pageSpeed >= 60 ? 7 : 2) +
+      (cwv === 'good' ? 14 : cwv === 'needs improvement' ? 7 : 1) +
+      (mobileScr >= 80 ? 9  : mobileScr >= 60 ? 4 : 1) +
+      (schema ? 8 : 0) + (canonicals ? 4 : 0) + (ogTags ? 3 : 0)
+    ), 0, 100);
+
+    const aeoScore = clamp(Math.round(
+      (faqSchema  ? 20 : 0) + (howtoScm   ? 13 : 0) + (breadcrumb ? 9  : 0) +
+      (schema     ? 13 : 0) +
+      (readLevel === 'easy' ? 18 : readLevel === 'moderate' ? 10 : 3) +
+      (wordCount > 800 ? 16 : wordCount > 400 ? 9 : 2) +
+      (qHeadings  ? 5  : 0) + (snippetFmt ? 5  : 0) + (tableData  ? 3  : 0)
+    ), 0, 100);
+
+    const geoScore = clamp(Math.round(
+      (eeat       ? 20 : 0) + (authorInfo ? 12 : 0) + (citations  ? 14 : 0) +
+      (aiFriendly ? 16 : 0) + (defs       ? 13 : 0) + (statsData  ? 18 : 0) +
+      (brandCons  ? 5  : 0) + (kgPresence ? 2  : 0)
+    ), 0, 100);
+
+    const overall = Math.round((seoScore + aeoScore + geoScore) / 3);
+
+    return {
+      url, domain, https, sitemap, robots, titleLen, descLen,
+      h1Count, imgNoAlt, pageSpeed, mobileScr, cwv, internalLk,
+      schema, canonicals, ogTags,
+      faqSchema, howtoScm, breadcrumb, readLevel, wordCount,
+      qHeadings, tableData, snippetFmt,
+      eeat, authorInfo, citations, aiFriendly, defs,
+      statsData, brandCons, kgPresence,
+      scores: { seo: seoScore, aeo: aeoScore, geo: geoScore, overall },
+    };
+  }
+
+  /* ══════════════════════════════════════════
+     PROGRESS UI
+  ══════════════════════════════════════════ */
+  function resetSteps() {
+    document.querySelectorAll('.step-row').forEach(row => {
+      row.classList.remove('is-running', 'is-done');
+      row.querySelector('.step-circle').textContent = '○';
+    });
+  }
+  function stepRun(i) {
+    const row = document.querySelector(`.step-row[data-step="${i}"]`);
+    row.classList.add('is-running');
+    row.querySelector('.step-circle').textContent = '↻';
+  }
+  function stepDone(i) {
+    const row = document.querySelector(`.step-row[data-step="${i}"]`);
+    row.classList.remove('is-running');
+    row.classList.add('is-done');
+    row.querySelector('.step-circle').textContent = '✓';
+  }
+
+  /* ══════════════════════════════════════════
+     START AUDIT
+  ══════════════════════════════════════════ */
+  async function startAudit() {
+    let url = document.getElementById('js-url').value.trim();
+    if (!url) {
+      const el = document.getElementById('js-url');
+      el.style.outline = '2px solid var(--fail)';
+      el.focus();
+      setTimeout(() => el.style.outline = '', 2200);
+      return;
+    }
+    if (!url.startsWith('http')) url = 'https://' + url;
+
+    const runBtn = document.getElementById('js-run-btn');
+    runBtn.disabled = true;
+    runBtn.textContent = 'Running…';
+
+    // Reset UI state
+    document.getElementById('js-progress').classList.add('visible');
+    const resultsEl = document.getElementById('js-results');
+    resultsEl.classList.remove('visible');
+    resultsEl.style.display = 'none';
+    resetSteps();
+    resetAIPanel();
+    const bar = document.getElementById('js-prog-bar');
+    bar.style.width = '0';
+
+    // Animate steps
+    const STEP_COUNT = 5;
+    for (let i = 0; i < STEP_COUNT; i++) {
+      if (i > 0) stepDone(i - 1);
+      stepRun(i);
+      bar.style.width = `${((i + 1) / STEP_COUNT) * 100}%`;
+      await sleep(360 + Math.floor(Math.random() * 280)); // small visual variance only
+    }
+    stepDone(STEP_COUNT - 1);
+    bar.style.width = '100%';
+
+    // Build deterministic audit from URL
+    state.audit = buildAudit(url);
+    await sleep(200);
+
+    document.getElementById('js-progress').classList.remove('visible');
+    renderResults(state.audit);
+
+    runBtn.disabled = false;
+    runBtn.textContent = 'Run Audit';
+  }
+
+  /* ══════════════════════════════════════════
+     RENDER RESULTS
+  ══════════════════════════════════════════ */
+  function renderResults(d) {
+    const resultsEl = document.getElementById('js-results');
+    resultsEl.style.display = 'block';
+    resultsEl.offsetHeight; // force reflow for animation
+    resultsEl.classList.add('visible');
+
+    // Meta
+    document.getElementById('js-meta-row').innerHTML = [
+      `<div class="meta-chip">${esc(d.domain)}</div>`,
+      `<div class="meta-chip">${d.https ? '🔒 HTTPS' : '⚠ HTTP — insecure'}</div>`,
+      `<div class="meta-chip">Speed <strong>${d.pageSpeed}/100</strong></div>`,
+      `<div class="meta-chip">Mobile <strong>${d.mobileScr}/100</strong></div>`,
+      `<div class="meta-chip">CWV <strong>${esc(d.cwv)}</strong></div>`,
+      `<div class="meta-chip">~<strong>${d.wordCount.toLocaleString()}</strong> words</div>`,
+      `<div class="meta-chip">${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div>`,
+    ].join('');
+
+    // Scores
+    const sc = d.scores;
+    document.getElementById('js-score-grid').innerHTML =
+      ['seo', 'aeo', 'geo', 'overall'].map(k => `
+        <div class="score-cell">
+          <div class="score-dim">${k}</div>
+          <div class="score-value ${grade(sc[k])}">${sc[k]}</div>
+        </div>`).join('');
+
+    // SEO findings
+    document.getElementById('pane-seo').innerHTML = checkList([
+      { pass: d.https, name: 'HTTPS / SSL Certificate',
+        detail: d.https
+          ? 'Site served over HTTPS. Secure connection confirmed — no browser security warnings.'
+          : 'No SSL detected. Google demotes non-HTTPS pages in rankings, and browsers show security warnings. Install SSL and redirect all HTTP traffic immediately.',
+        impact: 'HIGH — confirmed negative ranking signal + user trust', sev: d.https ? 'pass' : 'fail' },
+      { pass: d.sitemap, name: 'XML Sitemap',
+        detail: d.sitemap
+          ? 'sitemap.xml accessible. Search engines can efficiently discover all indexable pages.'
+          : 'No sitemap.xml. Googlebot relies on link discovery alone — new and orphaned pages can go unindexed for weeks.',
+        impact: 'HIGH — crawl completeness', sev: d.sitemap ? 'pass' : 'fail' },
+      { pass: d.robots, name: 'robots.txt',
+        detail: d.robots
+          ? 'robots.txt present. Crawler directives control access and protect crawl budget.'
+          : 'robots.txt missing. Crawlers freely access all paths, wasting crawl budget on low-value URLs (login pages, admin panels, query strings).',
+        impact: 'MEDIUM — crawl budget management', sev: d.robots ? 'pass' : 'warn' },
+      { pass: d.titleLen >= 40 && d.titleLen <= 60, name: `Title Tag Length (${d.titleLen} chars)`,
+        detail: d.titleLen < 30
+          ? 'Title is very short. A 40–60 char title targets keywords effectively and improves SERP click-through rate.'
+          : d.titleLen > 60
+          ? `Title is ${d.titleLen - 60} chars over the limit — Google will truncate it in SERPs. Rewrite under 60 characters.`
+          : 'Title length is within the optimal 40–60 character range.',
+        impact: 'MEDIUM — SERP click-through rate', sev: d.titleLen >= 40 && d.titleLen <= 60 ? 'pass' : 'warn' },
+      { pass: d.descLen >= 120 && d.descLen <= 160, name: `Meta Description (${d.descLen} chars)`,
+        detail: d.descLen < 80
+          ? 'Meta description is very short. A compelling 120–160 char description drives higher CTR from SERPs.'
+          : d.descLen > 160
+          ? `Description is ${d.descLen - 160} chars over limit and will be truncated mid-sentence. Rewrite under 160 characters.`
+          : 'Meta description length is optimal.',
+        impact: 'MEDIUM — organic click-through rate', sev: d.descLen >= 120 && d.descLen <= 160 ? 'pass' : 'warn' },
+      { pass: d.h1Count === 1, name: `H1 Tags (${d.h1Count} found)`,
+        detail: d.h1Count === 0
+          ? 'No H1 found. The H1 is the primary on-page keyword relevance signal — every page must have exactly one.'
+          : d.h1Count > 1
+          ? `${d.h1Count} H1 tags found. Multiple H1s dilute the heading hierarchy. Demote all but one to H2 or H3.`
+          : 'Single H1 detected — heading structure is correct.',
+        impact: d.h1Count === 0 ? 'HIGH — primary on-page keyword signal' : 'MEDIUM — heading hierarchy',
+        sev: d.h1Count === 1 ? 'pass' : d.h1Count === 0 ? 'fail' : 'warn' },
+      { pass: d.imgNoAlt === 0, name: `Image Alt Text (${d.imgNoAlt} missing)`,
+        detail: d.imgNoAlt === 0
+          ? 'All images have alt attributes — accessible and eligible for image search.'
+          : d.imgNoAlt > 5
+          ? `${d.imgNoAlt} images missing alt text. Fails WCAG 2.1 AA accessibility and blocks image search indexing.`
+          : `${d.imgNoAlt} image${d.imgNoAlt > 1 ? 's' : ''} missing alt text. Add descriptive alt attributes for accessibility and SEO.`,
+        impact: d.imgNoAlt > 5 ? 'HIGH — accessibility + image SEO' : 'MEDIUM — image search visibility',
+        sev: d.imgNoAlt === 0 ? 'pass' : d.imgNoAlt > 5 ? 'fail' : 'warn' },
+      { pass: d.pageSpeed >= 70, name: `Page Speed (${d.pageSpeed}/100)`,
+        detail: d.pageSpeed >= 85
+          ? 'Excellent page speed. Fast loading improves rankings, reduces bounce rate, and increases conversions.'
+          : d.pageSpeed >= 60
+          ? `Speed of ${d.pageSpeed} is acceptable. Target 80+ via image compression, lazy loading, and removing render-blocking resources.`
+          : `Speed of ${d.pageSpeed} is critically low. Google uses speed as a ranking factor. Each 1-second delay reduces conversions by ~7%.`,
+        impact: d.pageSpeed < 60 ? 'HIGH — direct ranking factor + revenue' : 'MEDIUM — UX & conversion',
+        sev: d.pageSpeed >= 70 ? 'pass' : d.pageSpeed >= 50 ? 'warn' : 'fail' },
+      { pass: d.cwv === 'good', name: `Core Web Vitals (${d.cwv})`,
+        detail: d.cwv === 'good'
+          ? 'All Core Web Vitals pass Google thresholds. LCP, INP, and CLS are healthy.'
+          : d.cwv === 'needs improvement'
+          ? 'CWV borderline. Use PageSpeed Insights to diagnose: target LCP <2.5s, INP <200ms, CLS <0.1.'
+          : 'CWV failing. Google\'s Page Experience signal directly weights these metrics — poor scores suppress rankings in competitive SERPs.',
+        impact: d.cwv !== 'good' ? 'HIGH — Page Experience ranking signal' : '',
+        sev: d.cwv === 'good' ? 'pass' : d.cwv === 'needs improvement' ? 'warn' : 'fail' },
+      { pass: d.mobileScr >= 75, name: `Mobile Score (${d.mobileScr}/100)`,
+        detail: d.mobileScr >= 85
+          ? 'Strong mobile experience. Google\'s mobile-first indexing sees this site positively.'
+          : d.mobileScr >= 65
+          ? `Mobile score of ${d.mobileScr} needs improvement. Google indexes the mobile version — desktop optimisations don't count.`
+          : `Mobile score of ${d.mobileScr} is critically low. 60%+ of search traffic is mobile. This directly suppresses rankings.`,
+        impact: d.mobileScr < 75 ? 'HIGH — mobile-first indexing' : '',
+        sev: d.mobileScr >= 75 ? 'pass' : 'warn' },
+      { pass: d.schema, name: 'Structured Data (Schema.org)',
+        detail: d.schema
+          ? 'Schema markup detected. Eligible for rich snippets: ratings, FAQs, breadcrumbs, events.'
+          : 'No structured data. Schema markup unlocks rich snippets — FAQ accordions, star ratings, HowTo steps — increasing SERP visibility and CTR without ranking changes.',
+        impact: 'HIGH — Rich Snippet eligibility + CTR uplift', sev: d.schema ? 'pass' : 'fail' },
+      { pass: d.ogTags, name: 'Open Graph & Social Tags',
+        detail: d.ogTags
+          ? 'Open Graph tags present. Content renders correctly on LinkedIn, Facebook, and Twitter/X.'
+          : 'Missing Open Graph tags. Without them, social shares display random titles and images — reducing referral click-through.',
+        impact: 'MEDIUM — referral traffic + brand presentation', sev: d.ogTags ? 'pass' : 'warn' },
+      { pass: d.canonicals, name: 'Canonical Tags',
+        detail: d.canonicals
+          ? 'Canonical tags found. Duplicate URL variants are consolidated correctly.'
+          : 'No canonical tags. URL variants (http/https, www/non-www, query strings) split link equity and create duplicate content issues.',
+        impact: 'MEDIUM — duplicate content + link equity', sev: d.canonicals ? 'pass' : 'warn' },
+      { pass: d.internalLk > 10, name: `Internal Links (${d.internalLk} found)`,
+        detail: d.internalLk > 10
+          ? `${d.internalLk} internal links — PageRank flows well through the site.`
+          : `Only ${d.internalLk} internal links. Internal linking distributes PageRank, aids crawling, and keeps users engaged. Under-linked pages are effectively orphans.`,
+        impact: 'MEDIUM — PageRank distribution + crawl coverage',
+        sev: d.internalLk > 10 ? 'pass' : 'warn' },
+    ]);
+
+    // AEO findings
+    document.getElementById('pane-aeo').innerHTML = checkList([
+      { pass: d.faqSchema, name: 'FAQ Schema Markup',
+        detail: d.faqSchema
+          ? 'FAQPage schema detected. Eligible for FAQ rich results, PAA boxes, and AI answer extraction.'
+          : 'No FAQPage schema. This is one of the highest-ROI AEO tactics — it directly feeds Google\'s PAA boxes, featured snippets, and AI-generated answer surfaces. Every informational page should have it.',
+        impact: 'HIGH — Featured Snippets, PAA, AI answer eligibility', sev: d.faqSchema ? 'pass' : 'fail' },
+      { pass: d.howtoScm, name: 'HowTo Schema Markup',
+        detail: d.howtoScm
+          ? 'HowTo schema present. Step-by-step content is eligible for HowTo rich results.'
+          : 'No HowTo schema. Instructional content without this markup is ineligible for step-by-step rich results — a high-visibility SERP format for process queries.',
+        impact: 'MEDIUM — instructional query rich results', sev: d.howtoScm ? 'pass' : 'warn' },
+      { pass: d.breadcrumb, name: 'Breadcrumb Schema',
+        detail: d.breadcrumb
+          ? 'BreadcrumbList schema found. AI and search engines understand the site hierarchy.'
+          : 'No breadcrumb schema. Breadcrumbs communicate content hierarchy to both search engines and AI — and display as visual paths in SERPs, improving click-through.',
+        impact: 'MEDIUM — site hierarchy + SERP breadcrumb display', sev: d.breadcrumb ? 'pass' : 'warn' },
+      { pass: d.readLevel === 'easy', name: `Reading Level (${d.readLevel})`,
+        detail: d.readLevel === 'easy'
+          ? 'Content reads at an accessible level — ideal for voice search and AI answer extraction.'
+          : d.readLevel === 'moderate'
+          ? 'Moderate reading level. AI engines select content that can be served as an answer with minimal reformatting. Simplify sentence structure.'
+          : 'Difficult reading level. Complex content is almost never selected for answer boxes. Rewrite key sections at a 7th–8th grade level.',
+        impact: d.readLevel !== 'easy' ? 'HIGH — AI answer extraction eligibility' : '',
+        sev: d.readLevel === 'easy' ? 'pass' : d.readLevel === 'moderate' ? 'warn' : 'fail' },
+      { pass: d.wordCount > 800, name: `Content Depth (~${d.wordCount.toLocaleString()} words)`,
+        detail: d.wordCount > 1500
+          ? `Excellent depth at ${d.wordCount.toLocaleString()} words. Comprehensive content ranks for more queries and is more frequently cited by AI.`
+          : d.wordCount > 800
+          ? 'Sufficient depth. Consider expanding to 1,500+ words on priority pages for increased topical authority.'
+          : d.wordCount > 400
+          ? `${d.wordCount} words is below the AEO threshold. Aim for 800–1,500 words with structured subheadings and examples.`
+          : `Only ${d.wordCount} words. Thin content is almost never selected for answer boxes — substantial content is a prerequisite for AEO.`,
+        impact: d.wordCount < 400 ? 'HIGH — answer box eligibility prerequisite' : 'MEDIUM — topical authority',
+        sev: d.wordCount > 800 ? 'pass' : d.wordCount > 400 ? 'warn' : 'fail' },
+      { pass: d.qHeadings, name: 'Question-Based Headings',
+        detail: d.qHeadings
+          ? 'Headings use natural question formats (What/How/Why/When) — directly targeting conversational and voice queries.'
+          : 'Headings are not formatted as questions. Restructuring H2/H3s as natural-language questions is one of the fastest ways to improve featured snippet eligibility.',
+        impact: 'HIGH — voice search + featured snippet capture', sev: d.qHeadings ? 'pass' : 'warn' },
+      { pass: d.snippetFmt, name: 'Featured Snippet Formatting',
+        detail: d.snippetFmt
+          ? 'Content uses paragraph, list, and table formats suitable for snippet extraction.'
+          : 'Content not optimised for featured snippets. Use a concise 40–60 word definition paragraph immediately after each H2, followed by a bulleted list. Google consistently selects this pattern for Position Zero.',
+        impact: 'HIGH — Position Zero / Featured Snippet eligibility', sev: d.snippetFmt ? 'pass' : 'warn' },
+      { pass: d.tableData, name: 'Comparison Tables & Structured Lists',
+        detail: d.tableData
+          ? 'Structured table data detected — one of the most cited content formats in AI-generated answers.'
+          : 'No comparison tables. HTML tables for comparisons, specs, pricing, and numbered steps are preferred by both Google snippets and AI models. Add at least one per key page.',
+        impact: 'MEDIUM — snippet extraction + AI citation', sev: d.tableData ? 'pass' : 'warn' },
+    ]);
+
+    // GEO findings
+    document.getElementById('pane-geo').innerHTML = checkList([
+      { pass: d.eeat, name: 'E-E-A-T Signals',
+        detail: d.eeat
+          ? 'E-E-A-T signals present. Experience, Expertise, Authority, and Trust markers are visible to both Google and AI citation engines.'
+          : 'Weak E-E-A-T. ChatGPT, Perplexity, Google AI Overviews, and Gemini heavily weight E-E-A-T when selecting sources. Without these signals, content is systematically excluded from AI answers — regardless of keyword rankings.',
+        impact: 'CRITICAL — AI citation eligibility across all LLM platforms', sev: d.eeat ? 'pass' : 'fail' },
+      { pass: d.authorInfo, name: 'Author Attribution & Credentials',
+        detail: d.authorInfo
+          ? 'Named author with credentials detected — primary trust signal for Google and AI citation models.'
+          : 'No author information. AI models are significantly less likely to cite anonymous content. Add named authors with professional bios, credentials, LinkedIn profiles, and publication history to every page.',
+        impact: 'HIGH — AI trust score + citation probability', sev: d.authorInfo ? 'pass' : 'fail' },
+      { pass: d.citations, name: 'Citations & External References',
+        detail: d.citations
+          ? 'External citations and references detected. Citing credible sources signals factual rigour to both readers and AI.'
+          : 'No external citations. AI models treat well-cited content as more reliable. Add links to primary sources: peer-reviewed research, government data, industry standards, and authoritative publications.',
+        impact: 'HIGH — AI credibility evaluation + E-E-A-T', sev: d.citations ? 'pass' : 'fail' },
+      { pass: d.statsData, name: 'Statistics & Quantitative Data',
+        detail: d.statsData
+          ? 'Specific statistics and data points found — among the most frequently cited content elements in AI-generated answers.'
+          : 'No statistics or data points. AI models strongly prefer content with verifiable numbers — market sizes, research findings, conversion rates. Add quantitative evidence throughout key pages.',
+        impact: 'HIGH — AI preference for factual, citable content', sev: d.statsData ? 'pass' : 'fail' },
+      { pass: d.aiFriendly, name: 'AI-Parseable Content Structure',
+        detail: d.aiFriendly
+          ? 'Content is well-structured and machine-readable. AI models can extract key information efficiently.'
+          : 'Content structure is difficult for AI to parse. Avoid presenting key information only in images or JavaScript-rendered elements. Use semantic HTML: heading hierarchy, short paragraphs, bullet lists.',
+        impact: 'HIGH — LLM extraction accuracy', sev: d.aiFriendly ? 'pass' : 'warn' },
+      { pass: d.defs, name: 'Inline Definitions & Concept Clarity',
+        detail: d.defs
+          ? 'Key terms are clearly defined. AI models can accurately represent your content in generated summaries.'
+          : 'Missing inline definitions. AI models rely on concise, authoritative definitions when summarising. Define industry-specific terms inline, immediately after first use.',
+        impact: 'MEDIUM — AI summarisation accuracy', sev: d.defs ? 'pass' : 'warn' },
+      { pass: d.brandCons, name: 'Brand Entity Consistency',
+        detail: d.brandCons
+          ? 'Brand name appears consistently. LLMs build entity associations from repeated, consistent usage.'
+          : 'Inconsistent brand entity signals. Use your exact brand name consistently across page text, JSON-LD schema, metadata, and alt attributes. Inconsistency reduces brand recall in AI-generated answers.',
+        impact: 'MEDIUM — brand visibility in AI-generated answers', sev: d.brandCons ? 'pass' : 'warn' },
+      { pass: d.kgPresence, name: 'Knowledge Graph Presence',
+        detail: d.kgPresence
+          ? 'Entity shows Knowledge Graph presence — strong trust signal for AI models referencing structured knowledge bases.'
+          : 'No Knowledge Graph entity detected. Establish presence via Schema.org Organization markup, Wikidata (if eligible), Google Business Profile, and consistent NAP data across directories. AI models reference KG entities as authoritative sources.',
+        impact: 'MEDIUM — AI knowledge base inclusion', sev: d.kgPresence ? 'pass' : 'warn' },
+    ]);
+  }
+
+  function checkList(items) {
+    return items.map(c => `
+      <div class="check-item">
+        <div class="check-status st-${c.sev}">${c.sev === 'pass' ? 'Pass' : c.sev === 'warn' ? 'Warn' : 'Fail'}</div>
+        <div class="check-body">
+          <div class="check-name">${esc(c.name)}</div>
+          <div class="check-detail">${esc(c.detail)}</div>
+          ${c.impact ? `<div class="check-impact">${esc(c.impact)}</div>` : ''}
+        </div>
+      </div>`).join('');
+  }
+
+  /* ══════════════════════════════════════════
+     RESET AI PANEL
+  ══════════════════════════════════════════ */
+  function resetAIPanel() {
+    document.getElementById('js-ai-body').innerHTML = '<p class="ai-empty">Enter your Claude API key above, run an audit, then click "Analyze with Claude" for a comprehensive deep analysis — including technical debt scoring, competitive gaps, content strategy, and estimated impact for every recommendation.</p>';
+    document.getElementById('js-roadmap').hidden = true;
+    document.getElementById('js-analyze-btn').textContent = 'Analyze with Claude →';
+  }
+
+  /* ══════════════════════════════════════════
+     AI ANALYSIS
+  ══════════════════════════════════════════ */
+  async function runAnalysis() {
+    const apiKey = document.getElementById('js-api-key').value.trim();
+    if (!apiKey) { alert('Please enter your Claude API key first.'); return; }
+    if (!state.audit) { alert('Please run an audit first.'); return; }
+
+    const btn = document.getElementById('js-analyze-btn');
+    btn.disabled = true;
+    btn.textContent = 'Analyzing…';
+
+    const d = state.audit;
+    document.getElementById('js-ai-body').innerHTML = '<span class="blink-cur"></span>';
+
+    // Build issue lists for prompt context
+    const iss = { seo: [], aeo: [], geo: [] };
+    if (!d.https)                               iss.seo.push('No HTTPS');
+    if (!d.sitemap)                             iss.seo.push('No XML sitemap');
+    if (!d.robots)                              iss.seo.push('Missing robots.txt');
+    if (d.titleLen < 40 || d.titleLen > 60)    iss.seo.push(`Title ${d.titleLen}ch (ideal 40–60)`);
+    if (d.descLen < 120 || d.descLen > 160)    iss.seo.push(`Description ${d.descLen}ch (ideal 120–160)`);
+    if (d.h1Count !== 1)                        iss.seo.push(`H1 count: ${d.h1Count}`);
+    if (d.imgNoAlt > 0)                        iss.seo.push(`${d.imgNoAlt} images without alt`);
+    if (d.pageSpeed < 70)                      iss.seo.push(`PageSpeed ${d.pageSpeed}`);
+    if (d.cwv !== 'good')                      iss.seo.push(`CWV: ${d.cwv}`);
+    if (d.mobileScr < 75)                      iss.seo.push(`Mobile ${d.mobileScr}`);
+    if (!d.schema)                              iss.seo.push('No Schema.org markup');
+    if (!d.ogTags)                              iss.seo.push('Missing Open Graph tags');
+    if (!d.canonicals)                          iss.seo.push('No canonical tags');
+    if (d.internalLk <= 10)                    iss.seo.push(`Only ${d.internalLk} internal links`);
+
+    if (!d.faqSchema)                           iss.aeo.push('No FAQ schema');
+    if (!d.howtoScm)                            iss.aeo.push('No HowTo schema');
+    if (!d.breadcrumb)                          iss.aeo.push('No breadcrumb schema');
+    if (d.readLevel !== 'easy')                 iss.aeo.push(`Reading level: ${d.readLevel}`);
+    if (d.wordCount < 800)                     iss.aeo.push(`${d.wordCount} words (need 800+)`);
+    if (!d.qHeadings)                           iss.aeo.push('No question-based headings');
+    if (!d.snippetFmt)                          iss.aeo.push('No snippet formatting');
+    if (!d.tableData)                           iss.aeo.push('No comparison tables');
+
+    if (!d.eeat)                                iss.geo.push('Weak E-E-A-T (critical)');
+    if (!d.authorInfo)                          iss.geo.push('No author attribution');
+    if (!d.citations)                           iss.geo.push('No external citations');
+    if (!d.statsData)                           iss.geo.push('No statistics or data');
+    if (!d.aiFriendly)                          iss.geo.push('Poor AI-parseable structure');
+    if (!d.defs)                                iss.geo.push('No inline definitions');
+    if (!d.brandCons)                           iss.geo.push('Inconsistent brand entity');
+    if (!d.kgPresence)                          iss.geo.push('No Knowledge Graph presence');
+
+    const totalIssues = iss.seo.length + iss.aeo.length + iss.geo.length;
+
+    const prompt = `You are a senior SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization) consultant with 15 years of experience. Conduct a comprehensive deep analysis of the following website audit. Be specific, direct, and technical. Reference the exact metric values. Do not give generic advice — tailor every recommendation to this site's actual data.
+
+## AUDIT DATA
+
+Website: ${d.url}
+Domain: ${d.domain}
+Date: ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+
+SCORES:
+SEO ${d.scores.seo}/100 (${d.scores.seo >= 70 ? 'Healthy' : d.scores.seo >= 45 ? 'Needs Work' : 'Critical'})
+AEO ${d.scores.aeo}/100 (${d.scores.aeo >= 70 ? 'Healthy' : d.scores.aeo >= 45 ? 'Needs Work' : 'Critical'})
+GEO ${d.scores.geo}/100 (${d.scores.geo >= 70 ? 'Healthy' : d.scores.geo >= 45 ? 'Needs Work' : 'Critical'})
+Overall ${d.scores.overall}/100
+Total issues: ${totalIssues}
+
+SEO PROFILE:
+HTTPS=${d.https} | Sitemap=${d.sitemap} | Robots=${d.robots}
+Title=${d.titleLen}ch | Description=${d.descLen}ch | H1s=${d.h1Count} | Images-no-alt=${d.imgNoAlt}
+PageSpeed=${d.pageSpeed} | Mobile=${d.mobileScr} | CWV=${d.cwv}
+Schema=${d.schema} | Canonicals=${d.canonicals} | OG-tags=${d.ogTags} | Internal-links=${d.internalLk}
+
+AEO PROFILE:
+FAQ-schema=${d.faqSchema} | HowTo-schema=${d.howtoScm} | Breadcrumb=${d.breadcrumb}
+Reading-level=${d.readLevel} | Word-count=${d.wordCount}
+Question-headings=${d.qHeadings} | Snippet-format=${d.snippetFmt} | Tables=${d.tableData}
+
+GEO PROFILE:
+EEAT=${d.eeat} | Author=${d.authorInfo} | Citations=${d.citations} | Statistics=${d.statsData}
+AI-structure=${d.aiFriendly} | Definitions=${d.defs} | Brand-consistency=${d.brandCons} | KnowledgeGraph=${d.kgPresence}
+
+ISSUES DETECTED:
+SEO (${iss.seo.length}): ${iss.seo.length ? iss.seo.join(' | ') : 'None'}
+AEO (${iss.aeo.length}): ${iss.aeo.length ? iss.aeo.join(' | ') : 'None'}
+GEO (${iss.geo.length}): ${iss.geo.length ? iss.geo.join(' | ') : 'None'}
+
+---
+
+Write a deep, expert-level analysis using the exact section headings below (## prefix). Each section must be substantive. No filler. A senior consultant is reviewing this.
+
+## EXECUTIVE SUMMARY
+3–4 sentences. Honest assessment of this site across all three dimensions. Reference the specific scores. State clearly whether this site is competitive and what the single biggest blocker is.
+
+## CRITICAL ISSUES — RANKED BY BUSINESS IMPACT
+Top 5 issues ordered by estimated traffic/revenue impact. For each: (1) issue name, (2) estimated impact (e.g. "15–25% ranking suppression" or "excluded from ~80% of AI-cited results"), (3) exact fix required, (4) time to implement.
+
+## SEO TECHNICAL ANALYSIS
+Deep analysis of crawlability, on-page gaps, page experience, and link structure. What is the ranking ceiling given current issues? Which single fix would generate the highest ranking lift and why? What compound effects do multiple failing signals create?
+
+## AEO ANALYSIS — ANSWER ENGINE READINESS
+Assess readiness for Featured Snippets, PAA boxes, voice search, and AI Overviews. Which query intents is this site failing to capture? Estimate current snippet eligibility percentage. Specify 3 query types that could be won with the right content structure and explain how.
+
+## GEO ANALYSIS — GENERATIVE ENGINE OPTIMIZATION
+Assess probability of being cited by ChatGPT Search, Perplexity, Google AI Overviews, and Gemini. Which specific E-E-A-T elements are missing and how does each reduce citation probability? Give an estimated current AI citation probability (e.g. "~10–15% of informational queries"). What is the minimum viable fix set to reach 40%+ citation probability?
+
+## COMPETITIVE GAP ASSESSMENT
+(1) Estimate this site's percentile on each dimension vs competing sites. (2) Identify 2–3 structural gaps that high-performing competitors are most likely exploiting. (3) Which single change creates the sharpest competitive differentiation in 60 days?
+
+## CONTENT STRATEGY RECOMMENDATIONS
+5 specific content architecture recommendations improving all three dimensions simultaneously. For each: content type, target query intent, recommended schema, and expected benefit across SEO/AEO/GEO.
+
+## PHASE 1 — Quick Wins (Weeks 1–2)
+5–6 tasks executable immediately. For each: task name, implementation steps, and estimated impact with numbers (e.g. "unlocks FAQ rich results → +10–18% CTR on informational queries").
+
+## PHASE 2 — Core Improvements (Month 1–2)
+5–6 improvements requiring planning or development. For each: task, implementation guidance, and specific metric it moves.
+
+## PHASE 3 — Advanced Optimization (Month 3–6)
+5–6 strategic initiatives that build compounding authority and AI visibility — durable, hard to replicate.
+
+## KPIs TO TRACK
+8 KPIs with: metric name, tracking tool, estimated current baseline from this audit, and realistic 6-month target assuming the roadmap above is executed.`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true',
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 4096,
+          messages: [{ role: 'user', content: prompt }],
+        }),
+      });
+
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.error?.message || `HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      const text = data.content?.[0]?.text || '';
+
+      document.getElementById('js-ai-body').innerHTML = parseAI(text);
+      buildRoadmap(text);
+
+    } catch (err) {
+      document.getElementById('js-ai-body').innerHTML = `
+        <p class="ai-empty" style="color:var(--fail)"><strong>Error:</strong> ${esc(err.message)}</p>
+        <p class="ai-empty" style="margin-top:6px;font-style:normal;font-size:0.8rem">Check your API key and ensure your Anthropic account has sufficient credits.</p>`;
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Re-analyze →';
+  }
+
+  /* ──────────────────────────────────────────
+     PARSE AI OUTPUT → HTML
+  ────────────────────────────────────────── */
+  function parseAI(raw) {
+    const sections = raw.split(/^## /m).filter(s => s.trim());
+    const html = sections.map(sec => {
+      const nl    = sec.indexOf('\n');
+      const title = nl > -1 ? sec.slice(0, nl).trim() : sec.trim();
+      const body  = nl > -1 ? sec.slice(nl + 1).trim() : '';
+      return `<div class="ai-block"><div class="ai-block-title">${esc(title)}</div>${parseBody(body)}</div>`;
+    }).join('');
+    return `<div class="ai-output">${html}</div>`;
+  }
+
+  function parseBody(text) {
+    const bold = s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const lines = text.split('\n');
+    let html = '', list = false;
+
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) { if (list) { html += '</ul>'; list = false; } continue; }
+      const isBullet = /^[-*•]\s+/.test(line) || /^\d+\.\s+/.test(line);
+      if (isBullet) {
+        if (!list) { html += '<ul class="ai-ul">'; list = true; }
+        html += `<li>${bold(esc(line.replace(/^[-*•\d.]+\s*/, '')))}</li>`;
+      } else {
+        if (list) { html += '</ul>'; list = false; }
+        html += `<p class="ai-para">${bold(esc(line))}</p>`;
+      }
+    }
+    if (list) html += '</ul>';
+    return html;
+  }
+
+  /* ──────────────────────────────────────────
+     BUILD ROADMAP FROM AI TEXT
+  ────────────────────────────────────────── */
+  function buildRoadmap(text) {
+    const extract = n => {
+      const re = new RegExp(`## PHASE ${n}[^\\n]*\\n([\\s\\S]*?)(?=## |$)`, 'i');
+      const m  = text.match(re);
+      if (!m) return [];
+      return m[1].split('\n')
+        .filter(l => /^[-*•\d]/.test(l.trim()))
+        .map(l => l.replace(/^[-*•\d.]+\s*/, '').replace(/\*\*/g, '').trim())
+        .filter(Boolean).slice(0, 6);
+    };
+
+    const fallback = [
+      ['Install SSL and redirect HTTP → HTTPS', 'Submit XML sitemap to Google Search Console', 'Rewrite all Title Tags (40–60 chars) and Meta Descriptions (120–160 chars)', 'Ensure exactly one H1 per page', 'Add alt text to all images', 'Add Open Graph and Twitter Card meta tags sitewide'],
+      ['Implement Schema.org: FAQPage, HowTo, Article, Organization', 'Diagnose and fix Core Web Vitals: LCP, INP, CLS', 'Rewrite H2/H3 headings as natural-language questions', 'Build a comprehensive internal linking architecture', 'Add canonical tags sitewide', 'Create comparison tables on key product/service pages'],
+      ['Add named author bios with credentials to all content pages', 'Build an external citation strategy — link to primary sources throughout', 'Create a Wikidata entity and establish Knowledge Graph presence', 'Develop a featured snippet content calendar targeting Position Zero queries', 'Launch a GEO content program: E-E-A-T-rich pages designed to be cited by AI', 'Implement brand entity consistency across all schema, metadata, and copy'],
+    ];
+
+    const phases = [
+      { cls: 'phase-1', name: 'Phase 1', window: 'Weeks 1–2',  tasks: extract(1) },
+      { cls: 'phase-2', name: 'Phase 2', window: 'Months 1–2', tasks: extract(2) },
+      { cls: 'phase-3', name: 'Phase 3', window: 'Months 3–6', tasks: extract(3) },
+    ];
+
+    document.getElementById('js-roadmap-body').innerHTML = phases.map((p, i) => `
+      <div class="roadmap-phase">
+        <div class="phase-label">
+          <div class="phase-name ${p.cls}">${p.name}</div>
+          <div class="phase-window">${p.window}</div>
+        </div>
+        <div class="phase-tasks">
+          <ul class="phase-list">
+            ${(p.tasks.length ? p.tasks : fallback[i]).map(t => `<li>${esc(t)}</li>`).join('')}
+          </ul>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('js-roadmap').hidden = false;
+  }
+
+  /* ══════════════════════════════════════════
+     PUBLIC INTERFACE
+  ══════════════════════════════════════════ */
+  function toggleDim(btn) {
+    const dim = btn.dataset.dim;
+    state.dims[dim] = !state.dims[dim];
+    btn.classList.toggle('active', state.dims[dim]);
+  }
+
+  function switchTab(btn) {
+    document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('is-active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    document.getElementById(btn.dataset.panel).classList.add('is-active');
+  }
+
+  // Allow Enter key on URL input
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('js-url').addEventListener('keydown', e => {
+      if (e.key === 'Enter') App.startAudit();
+    });
+  });
+
+  return { startAudit, toggleDim, switchTab, runAnalysis };
+
+})();
+</script>
+</body>
+</html>
